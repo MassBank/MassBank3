@@ -30,6 +30,18 @@ paths:
       description: "Only documented query parameter names are accepted. Unsupported names (including inchikey, search, query and limit) return HTTP 400, even when combined with valid filters. Use inchi_key for InChIKey searches. Requests without query parameters remain supported."
       operationId: getRecords
       responses:
+        "503":
+          description: "Per-process full-record request capacity reached. Retry later with backoff."
+          content:
+            application/json:
+              schema:
+                type: string
+        "408":
+          description: "Request canceled before full-record retrieval begins."
+          content:
+            application/json:
+              schema:
+                type: string
         "400":
           description: "Unsupported query parameter names or malformed query parameters."
           content:

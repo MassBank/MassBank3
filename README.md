@@ -173,6 +173,22 @@ choose a documented filter such as `compound_name` instead. Requests without
 query parameters remain supported, including frontend content browsing. Empty
 values and repeated documented parameters retain the existing parser behavior.
 
+### Full-record request concurrency
+
+Each API process admits one concurrent GET `/records` request by default. Set
+`MB3_MAX_CONCURRENT_RECORD_REQUESTS` to a positive integer to change this limit;
+invalid or zero values fail startup. The limit covers filtered and unfiltered
+requests because either can return many full records. Excess requests receive
+HTTP 503 with a JSON error before retrieval begins; clients should retry with
+backoff. Requests are not queued.
+
+The slot remains occupied through retrieval and response encoding, including
+after client cancellation until that work actually returns. `/records/search`,
+individual-record routes and health/version endpoints remain outside this limit.
+The limit is per API process, so multiple replicas have separate budgets. It
+prevents overlapping full-record work; it does not bound one request's result
+size or establish a safe container memory budget.
+
 ### _/records_ Endpoint
 
 #### InChIKey

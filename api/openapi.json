@@ -175,6 +175,26 @@
             },
             "description" : "A list of records."
           },
+          "408" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Request canceled before full-record retrieval begins."
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Per-process full-record request capacity reached. Retry later with backoff."
+          },
           "400" : {
             "content" : {
               "application/json" : {

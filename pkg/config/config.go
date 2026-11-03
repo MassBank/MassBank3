@@ -20,9 +20,10 @@ type ToolConfig struct {
 
 type ServerConfig struct {
 	database.DBConfig
-	ServerPort uint
-	ApiUrl     string
-	BaseUrl    string
+	ServerPort                  uint
+	ApiUrl                      string
+	BaseUrl                     string
+	MaxConcurrentRecordRequests int
 }
 
 const (
@@ -92,6 +93,7 @@ func GetServerConfig() *ServerConfig {
 
 	serverConfig.ApiUrl = getEnv("MB3_API_URL", apiUrlDefault)
 	serverConfig.BaseUrl = getEnv("MB3_API_BASE_URL", baseUrlDefault)
+	serverConfig.MaxConcurrentRecordRequests = getMaxConcurrentRecordRequests()
 
 	if len(serverConfig.BaseUrl) == 0 {
 		serverConfig.BaseUrl = "/"
@@ -102,6 +104,14 @@ func GetServerConfig() *ServerConfig {
 	}
 
 	return serverConfig
+}
+
+func getMaxConcurrentRecordRequests() int {
+	limit, err := strconv.Atoi(getEnv("MB3_MAX_CONCURRENT_RECORD_REQUESTS", "1"))
+	if err != nil || limit < 1 {
+		panic("MB3_MAX_CONCURRENT_RECORD_REQUESTS must be a positive integer")
+	}
+	return limit
 }
 
 func getDBConfig() database.DBConfig {
