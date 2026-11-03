@@ -36,7 +36,7 @@ func main() {
 	DefaultApiService := mb3server.NewDefaultApiService()
 	DefaultApiController := mb3server.NewDefaultAPIController(DefaultApiService)
 
-	r := mb3server.NewRouter(DefaultApiController)
+	r := mb3server.NewRouter(mb3server.WithSearchQueryValidation(DefaultApiController))
 	addSwaggerEndpoint(r)
 
 	router := chi.NewRouter()

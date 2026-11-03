@@ -166,6 +166,13 @@ To access this on your running instance, just visit the API URL in the browser. 
 
 ## Examples
 
+The `/records` and `/records/search` endpoints reject unsupported query parameter
+names with HTTP 400, including when combined with valid filters. Use `inchi_key`,
+not `inchikey`. The parameters `search`, `query` and `limit` are not supported;
+choose a documented filter such as `compound_name` instead. Requests without
+query parameters remain supported, including frontend content browsing. Empty
+values and repeated documented parameters retain the existing parser behavior.
+
 ### _/records_ Endpoint
 
 #### InChIKey
