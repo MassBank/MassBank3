@@ -11,6 +11,7 @@
   "paths" : {
     "/records" : {
       "get" : {
+        "description" : "Only documented query parameter names are accepted. Unsupported names (including inchikey, search, query and limit) return HTTP 400, even when combined with valid filters. Use inchi_key for InChIKey searches. Requests without query parameters remain supported.",
         "operationId" : "getRecords",
         "parameters" : [ {
           "description" : "The short version of the contributor name, e.g. AAFC or UFZ.",
@@ -173,6 +174,36 @@
               }
             },
             "description" : "A list of records."
+          },
+          "408" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Request canceled before full-record retrieval begins."
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Per-process full-record request capacity reached. Retry later with backoff."
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Unsupported query parameter names or malformed query parameters."
           }
         },
         "summary" : "Get records, filtered by the given parameters."
@@ -180,6 +211,7 @@
     },
     "/records/search" : {
       "get" : {
+        "description" : "Only documented query parameter names are accepted. Unsupported names (including inchikey, search, query and limit) return HTTP 400, even when combined with valid filters. Use inchi_key for InChIKey searches. Requests without query parameters remain supported.",
         "operationId" : "getSearchResults",
         "parameters" : [ {
           "description" : "The short version of the contributor name, e.g. AAFC or UFZ.",
@@ -339,6 +371,16 @@
               }
             },
             "description" : "A list of search results."
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Unsupported query parameter names or malformed query parameters."
           }
         },
         "summary" : "Get a list of records as a search result in a specific format (accession, similarity score)"
