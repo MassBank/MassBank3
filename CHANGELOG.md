@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.12.1](https://github.com/MassBank/MassBank3/compare/v2026.11.4...v2026.12.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* bound concurrent full-record retrieval ([72c65ab](https://github.com/MassBank/MassBank3/commit/72c65abeb532e9fde667643ca80dad0f1006c2e5))
+* reject unsupported search query parameters ([e45d740](https://github.com/MassBank/MassBank3/commit/e45d74053a4f247ad1553adaa4c794e8201ed020))
+
+
+### Miscellaneous Chores
+
+* release v2026.11.4 ([d06d280](https://github.com/MassBank/MassBank3/commit/d06d280a39b0b3c25cbcc193b7e120e36b799731))
+* release v2026.12.1 ([04b4537](https://github.com/MassBank/MassBank3/commit/04b4537b0079f99171e7e4671b4a098970629f79))
+
 ## [2026.11.4](https://github.com/MassBank/MassBank3/compare/v2026.11.4...v2026.11.4) (2026-12-02)
 
 
